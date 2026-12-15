@@ -1,0 +1,4 @@
+# Single-package repo. This file only exists to tell pnpm which dependencies
+# may run install scripts (esbuild, used by tsx and vitest, ships a binary).
+onlyBuiltDependencies:
+  - esbuild
