@@ -25,16 +25,24 @@ pnpm install
 pnpm demo
 ```
 
-Sample output:
+Here is what `pnpm demo --blocks 3` prints:
+
+![Output of pnpm demo --blocks 3](docs/images/demo-output.png)
+
+<details>
+<summary>The same output as text</summary>
 
 ```text
+$ pnpm demo --blocks 3
 Creating a chain at difficulty 4 (every hash must start with 0000).
-Mined block 1 in 70 ms after 30509 tries: alice pays bob 4
-Mined block 2 in 367 ms after 153637 tries: bob pays carol 10
+Mined block 1 in 115 ms after 48599 tries: alice pays bob 4
+Mined block 2 in 438 ms after 140919 tries: bob pays carol 10
+Mined block 3 in 174 ms after 56982 tries: carol pays alice 2
 
   #0  nonce    65741  hash 0000eb1f3203…  prev 000000000000…
-  #1  nonce    30508  hash 0000c46d8ffd…  prev 0000eb1f3203…
-  #2  nonce   153636  hash 000013479b1f…  prev 0000c46d8ffd…
+  #1  nonce    48598  hash 0000ad78a883…  prev 0000eb1f3203…
+  #2  nonce   140918  hash 000075b9578e…  prev 0000ad78a883…
+  #3  nonce    56981  hash 000083b0a841…  prev 000075b9578e…
 
 Is the chain valid? yes
 
@@ -42,15 +50,19 @@ Attack 1: change block 1 to pay 100 instead, and leave its hash alone.
   Is the chain valid? no
   - Block 1's content was changed after it was mined (its hash doesn't match).
 
-Attack 2: change the last block (2) and recompute its hash, without mining.
+Attack 2: change the last block (3) and recompute its hash, without mining.
   (The 2018 version called this chain valid, because it never checked the leading zeros.)
   Is the chain valid? no
-  - Block 2's hash doesn't start with 4 zeros, so it was never mined.
+  - Block 3's hash doesn't start with 4 zeros, so it was never mined.
 
 Attack 3: change block 1 and mine it again properly.
   Is the chain valid? no
   - Block 2 points at a previous hash that no longer matches block 1.
+  Block 1 now has a new hash, so block 2 no longer points at it. To get away with
+  the edit you would have to re-mine every block after it too, faster than everyone else.
 ```
+
+</details>
 
 ### Demo options
 
@@ -108,7 +120,7 @@ src/
   cli.ts         Command-line options
   index.ts       Public exports
 test/            Vitest tests
-docs/            Longer explanations
+docs/            Longer explanations and the README screenshot
 legacy/          The original 2018 script, lockfile and screenshot, unchanged
 ```
 
